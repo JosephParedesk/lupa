@@ -16,6 +16,13 @@ export default function App() {
 
   useEffect(() => { cupo().then(setRestantes).catch(() => {}); }, []);
 
+  // ?ejemplo=factura-error-suma.png abre directo esa factura de ejemplo (el portafolio enlaza así).
+  useEffect(() => {
+    const pedido = new URLSearchParams(location.search).get("ejemplo");
+    const ej = EJEMPLOS.find((e) => e.archivo === pedido);
+    if (ej) usarEjemplo(ej);
+  }, []);
+
   async function procesar(archivo) {
     const vista = URL.createObjectURL(archivo);
     setEstado({ paso: "leyendo", vista, tipo: archivo.type, nombre: archivo.name });
